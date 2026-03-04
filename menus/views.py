@@ -85,7 +85,10 @@ class PublicRestaurantViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = 'slug' # Fetch by slug instead of ID for clean URLs
 
 class PublicMenuViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Menu.objects.filter(is_active=True)
+    queryset = Menu.objects.filter(is_active=True).prefetch_related(
+        'categories__items__modifiers',
+        'categories__items__dietary_tags'
+    )
     serializer_class = MenuSerializer
     permission_classes = [permissions.AllowAny]
 

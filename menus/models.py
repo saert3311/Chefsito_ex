@@ -1,56 +1,36 @@
 from django.db import models
 from django.contrib.auth.models import User
-import qrcode
-from io import BytesIO
-from django.core.files import File
-from PIL import Image, ImageDraw
+
+class TimeStampedModel(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
 
 class Restaurant(models.fields.Field):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-class Restaurant(models.Model):
+class Restaurant(TimeStampedModel):
     owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name='restaurants')
     name = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
     logo = models.ImageField(upload_to='restaurant_logos/', blank=True, null=True)
     slug = models.SlugField(unique=True, max_length=255, help_text="Unique URL-friendly name.")
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.name
 
-class Menu(models.Model):
+class Menu(TimeStampedModel):
     restaurant = models.ForeignKey(Restaurant, on_delete=models.CASCADE, related_name='menus')
     name = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
     is_active = models.BooleanField(default=True)
     qr_code = models.ImageField(upload_to='menu_qrcodes/', blank=True, null=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"{self.name} - {self.restaurant.name}"
-
-    def save(self, *args, **kwargs):
-        if not self.qr_code:
-            qr = qrcode.QRCode(
-                version=1,
-                error_correction=qrcode.constants.ERROR_CORRECT_L,
-                box_size=10,
-                border=4,
-            )
-            qr.add_data(f"http://localhost:8000/api/public/menus/{self.id}/") # Change domain in prod
-            qr.make(fit=True)
-            
-            img = qr.make_image(fill_color="black", back_color="white").convert('RGB')
-            fname = f"qr_menu_{self.name}-{self.restaurant.id}.png"
-            buffer = BytesIO()
-            img.save(buffer, 'PNG')
-            self.qr_code.save(fname, File(buffer), save=False)
-            
-        super().save(*args, **kwargs)
 
 class DietaryTag(models.Model):
     name = models.CharField(max_length=50, unique=True)
