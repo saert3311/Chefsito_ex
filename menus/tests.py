@@ -50,6 +50,12 @@ class OwnerApiTests(APITestCase):
             'is_active': True
         })
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        
+        # Verify the QR code was dynamically generated
+        menu_id = response.data['id']
+        created_menu = Menu.objects.get(id=menu_id)
+        self.assertTrue(bool(created_menu.qr_code))
+        self.assertIn("qr_menu_Drinks_Menu", created_menu.qr_code.name)
 
     def test_owner_cannot_modify_others_menu(self):
         self.client.login(username='user2', password='password123')
