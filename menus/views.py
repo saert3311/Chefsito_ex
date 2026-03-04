@@ -24,6 +24,7 @@ class IsOwner(permissions.BasePermission):
 # ----- OWNER VIEWS -----
 
 class OwnerRestaurantViewSet(viewsets.ModelViewSet):
+    queryset = Restaurant.objects.none() # For drf-spectacular introspection
     serializer_class = RestaurantSerializer
     permission_classes = [permissions.IsAuthenticated, IsOwner]
 
@@ -37,6 +38,7 @@ class OwnerRestaurantViewSet(viewsets.ModelViewSet):
         serializer.save(owner=self.request.user, slug=slug)
 
 class OwnerMenuViewSet(viewsets.ModelViewSet):
+    queryset = Menu.objects.none()
     serializer_class = MenuSerializer
     permission_classes = [permissions.IsAuthenticated, IsOwner]
 
@@ -44,6 +46,7 @@ class OwnerMenuViewSet(viewsets.ModelViewSet):
         return Menu.objects.filter(restaurant__owner=self.request.user)
 
 class OwnerCategoryViewSet(viewsets.ModelViewSet):
+    queryset = Category.objects.none()
     serializer_class = CategorySerializer
     permission_classes = [permissions.IsAuthenticated, IsOwner]
 
@@ -51,6 +54,7 @@ class OwnerCategoryViewSet(viewsets.ModelViewSet):
         return Category.objects.filter(menu__restaurant__owner=self.request.user)
 
 class OwnerMenuItemViewSet(viewsets.ModelViewSet):
+    queryset = MenuItem.objects.none()
     serializer_class = MenuItemSerializer
     permission_classes = [permissions.IsAuthenticated, IsOwner]
 
@@ -58,6 +62,7 @@ class OwnerMenuItemViewSet(viewsets.ModelViewSet):
         return MenuItem.objects.filter(category__menu__restaurant__owner=self.request.user)
 
 class OwnerMenuItemModifierViewSet(viewsets.ModelViewSet):
+    queryset = MenuItemModifier.objects.none()
     serializer_class = MenuItemModifierSerializer
     permission_classes = [permissions.IsAuthenticated, IsOwner]
 

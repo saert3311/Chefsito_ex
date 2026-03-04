@@ -54,7 +54,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this category.
         required: true
       tags:
       - owner
@@ -74,7 +75,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this category.
         required: true
       tags:
       - owner
@@ -106,7 +108,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this category.
         required: true
       tags:
       - owner
@@ -137,7 +140,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this category.
         required: true
       tags:
       - owner
@@ -197,7 +201,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu item.
         required: true
       tags:
       - owner
@@ -217,7 +222,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu item.
         required: true
       tags:
       - owner
@@ -249,7 +255,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu item.
         required: true
       tags:
       - owner
@@ -280,7 +287,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu item.
         required: true
       tags:
       - owner
@@ -340,7 +348,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu.
         required: true
       tags:
       - owner
@@ -360,7 +369,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu.
         required: true
       tags:
       - owner
@@ -392,7 +402,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu.
         required: true
       tags:
       - owner
@@ -423,7 +434,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu.
         required: true
       tags:
       - owner
@@ -483,7 +495,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu item modifier.
         required: true
       tags:
       - owner
@@ -503,7 +516,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu item modifier.
         required: true
       tags:
       - owner
@@ -535,7 +549,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu item modifier.
         required: true
       tags:
       - owner
@@ -566,7 +581,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this menu item modifier.
         required: true
       tags:
       - owner
@@ -626,7 +642,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this restaurant.
         required: true
       tags:
       - owner
@@ -646,7 +663,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this restaurant.
         required: true
       tags:
       - owner
@@ -678,7 +696,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this restaurant.
         required: true
       tags:
       - owner
@@ -709,7 +728,8 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
+        description: A unique integer value identifying this restaurant.
         required: true
       tags:
       - owner
