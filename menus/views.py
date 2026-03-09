@@ -1,4 +1,6 @@
 from rest_framework import viewsets, permissions
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_page
 from .models import Restaurant, Menu, DietaryTag, Category, MenuItem, MenuItemModifier
 from .serializers import (RestaurantSerializer, MenuSerializer, DietaryTagSerializer, 
                           CategorySerializer, MenuItemSerializer, MenuItemModifierSerializer)
@@ -84,6 +86,10 @@ class PublicRestaurantViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [permissions.AllowAny]
     lookup_field = 'slug' # Fetch by slug instead of ID for clean URLs
 
+    @method_decorator(cache_page(60 * 15, key_prefix="public_api"))
+    def dispatch(self, *args, **kwargs):
+        return super().dispatch(*args, **kwargs)
+
 class PublicMenuViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Menu.objects.filter(is_active=True).prefetch_related(
         'categories__items__modifiers',
@@ -91,6 +97,10 @@ class PublicMenuViewSet(viewsets.ReadOnlyModelViewSet):
     )
     serializer_class = MenuSerializer
     permission_classes = [permissions.AllowAny]
+
+    @method_decorator(cache_page(60 * 15, key_prefix="public_api"))
+    def dispatch(self, *args, **kwargs):
+        return super().dispatch(*args, **kwargs)
 
     def get_queryset(self):
         # Allow filtering by restaurant slug if provided

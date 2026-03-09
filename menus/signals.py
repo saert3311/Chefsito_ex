@@ -1,9 +1,10 @@
 import qrcode
 from io import BytesIO
 from django.core.files import File
-from django.db.models.signals import post_save
+from django.db.models.signals import post_save, post_delete
 from django.dispatch import receiver
-from .models import Menu
+from django.core.cache import cache
+from .models import Menu, Category, MenuItem, MenuItemModifier, DietaryTag
 
 @receiver(post_save, sender=Menu)
 def generate_menu_qr(sender, instance, created, **kwargs):
@@ -30,3 +31,13 @@ def generate_menu_qr(sender, instance, created, **kwargs):
         instance.qr_code.save(fname, File(buffer), save=False)
         # Simply save the model field to the database manually
         Menu.objects.filter(id=instance.id).update(qr_code=instance.qr_code)
+
+def invalidate_public_menu_cache(sender, instance, **kwargs):
+    """
+    Clears the cache when a menu item, category, modifier or tag is updated.
+    """
+    cache.clear()
+
+for model in [Menu, Category, MenuItem, MenuItemModifier, DietaryTag]:
+    post_save.connect(invalidate_public_menu_cache, sender=model)
+    post_delete.connect(invalidate_public_menu_cache, sender=model)
